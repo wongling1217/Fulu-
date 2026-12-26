@@ -1,0 +1,421 @@
+# Fulu-2027Income and Expenditure Statement[index.html](https://github.com/user-attachments/files/36871107/index.html)
+
+Fulu 2027 收入支出表
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Fulu 2027收入支出表" />
+<title>Fulu 2027收入支出表</title>
+<style>
+  :root{
+    --bg:#f6f7f9;--card:#fff;--header-bg:#eef0f3;--header-border:#d8dde4;
+    --text:#1f2937;--muted:#6b7280;--accent:#4b5563;--soft:#f3f4f6;
+    --green:#15803d;--red:#b91c1c;--border:#e5e7eb
+  }
+  *{box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang HK",sans-serif;background:var(--bg);color:var(--text);margin:0;padding:16px 14px 56px}
+  .wrap{max-width:980px;margin:0 auto}
+  header{
+    background:var(--header-bg);border:1px solid var(--header-border);
+    color:var(--text);padding:18px;border-radius:16px;margin-bottom:14px
+  }
+  .top-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px}
+  .avatar-box{
+    width:58px;height:58px;border-radius:50%;overflow:hidden;
+    background:#e5e7eb;border:2px solid #ffffff;display:flex;align-items:center;
+    justify-content:center;font-size:26px;flex-shrink:0;cursor:pointer;
+    box-shadow:0 2px 6px rgba(0,0,0,.08)
+  }
+  .avatar-box img{width:100%;height:100%;object-fit:cover}
+  .avatar-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  h1{margin:0;font-size:21px;font-weight:800;color:#111827}
+  select,input,button{font-family:inherit;font-size:14px;padding:9px 11px;border-radius:10px;border:1px solid var(--border);background:#fff;color:var(--text)}
+  .btn{border:1px solid #d1d5db;cursor:pointer;font-weight:700;background:#fff;color:#1f2937}
+  .btn-primary{background:#374151;color:#fff;border-color:#374151}
+  .btn-soft{background:#f3f4f6;color:#374151;border-color:#d1d5db}
+  .btn-del{background:#111827;color:#fff;border-color:#111827;white-space:nowrap}
+  .btn-sm{padding:5px 9px;font-size:12px;border-radius:8px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:15px;box-shadow:0 2px 8px rgba(0,0,0,.03);margin-bottom:12px}
+  .grid-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:14px}
+  .kpi{background:#ffffff;border:1px solid #e2e6ec;padding:11px 13px;border-radius:12px}
+  .kpi .lbl{font-size:11px;color:var(--muted)}
+  .kpi .val{font-size:19px;font-weight:800;margin-top:3px;color:#111827}
+  .kpi.end{background:#e5e7eb;border-color:#cbd5e1}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+  .field{display:flex;flex-direction:column;gap:4px;flex:1;min-width:125px}
+  .field label{font-size:12px;color:var(--muted);font-weight:600}
+  .picker-box{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .preview-wrap{display:none;align-items:center;gap:8px;margin-top:6px}
+  .preview-wrap.show{display:flex}
+  .preview-img{width:54px;height:54px;object-fit:cover;border-radius:8px;border:1px solid var(--border)}
+  .table-wrap{overflow-x:auto}
+  table{border-collapse:collapse;font-size:13px}
+  th,td{padding:8px 10px;border-bottom:1px solid #eef0f5;text-align:left;vertical-align:middle;white-space:nowrap}
+  th{background:#f9fafb;color:#374151;font-weight:700}
+  .tx-table{width:100%;table-layout:fixed;min-width:680px}
+  .tx-table th:nth-child(1),.tx-table td:nth-child(1){width:18%}
+  .tx-table th:nth-child(2),.tx-table td:nth-child(2){width:18%}
+  .tx-table th:nth-child(3),.tx-table td:nth-child(3){width:18%;overflow:hidden;text-overflow:ellipsis}
+  .tx-table th:nth-child(4),.tx-table td:nth-child(4){width:18%}
+  .tx-table th:nth-child(5),.tx-table td:nth-child(5){width:18%}
+  .tx-table th:nth-child(6),.tx-table td:nth-child(6){width:10%;text-align:right}
+  .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .amt-left{text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .matrix-table{width:100%}
+  .total-col,.total-row td{background:#f3f4f6;font-weight:700}
+  .exp{color:var(--red);font-weight:700}
+  .thumb{width:38px;height:38px;object-fit:cover;border-radius:6px;border:1px solid var(--border);cursor:pointer}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:20px;z-index:99}
+  .modal.open{display:flex}
+  .modal img{max-width:95vw;max-height:85vh;border-radius:10px;background:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top-row">
+      <div class="brand">
+        <div class="avatar-box" id="avatarBox" onclick="document.getElementById('avatarInput').click()" title="點擊更換 Fulu 頭像">🐾</div>
+        <div>
+          <h1>Fulu 2027收入支出表</h1>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">自動跨月結轉 · 相片簿揀收據及頭像 · 本機儲存</div>
+          <div class="avatar-actions">
+            <input type="file" id="avatarInput" accept="image/*,image/heic,image/heif" style="display:none" onchange="onPickAvatar(event)" />
+            <button type="button" class="btn btn-sm" onclick="document.getElementById('avatarInput').click()">更換頭像</button>
+            <button type="button" class="btn btn-sm" onclick="clearAvatar()">移除頭像</button>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <select id="monthSel" onchange="render()"></select>
+        <button class="btn" onclick="exportCSV()">匯出 CSV</button>
+      </div>
+    </div>
+    <div class="grid-summary">
+      <div class="kpi"><div class="lbl">上一個月所剩餘額（自動）</div><div class="val" id="kPrev">HK$0.00</div></div>
+      <div class="kpi"><div class="lbl">Total 可用既錢（自動）</div><div class="val" id="kTotal">HK$0.00</div></div>
+      <div class="kpi"><div class="lbl">當月總支出（自動）</div><div class="val" id="kExp">HK$0.00</div></div>
+      <div class="kpi end"><div class="lbl">最後現時戶口銀碼（帶到下月）</div><div class="val" id="kEnd">HK$0.00</div></div>
+    </div>
+  </header>
+
+  <div class="card">
+    <div style="font-weight:700;margin-bottom:8px;font-size:14px">本月收入設定（手動輸入）</div>
+    <div class="row">
+      <div class="field"><label>每月收入 (HK$)</label><input type="number" id="inInc" step="0.01" onchange="saveMonthMeta()" /></div>
+      <div class="field"><label>退款 (HK$)</label><input type="number" id="inRef" step="0.01" onchange="saveMonthMeta()" /></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="font-weight:700;margin-bottom:8px;font-size:14px">新增支出記錄</div>
+    <div class="row">
+      <div class="field" style="max-width:150px"><label>日期</label><input type="date" id="txDate" /></div>
+      <div class="field" style="max-width:150px">
+        <label>分類</label>
+        <select id="txCat" onchange="toggleOther()">
+          <option value="日用品">日用品</option>
+          <option value="保健品">保健品</option>
+          <option value="糧食/罐罐">糧食/罐罐</option>
+          <option value="醫療">醫療</option>
+          <option value="美容/護理">美容/護理</option>
+          <option value="其他">其他</option>
+        </select>
+      </div>
+      <div class="field" id="otherWrap" style="display:none"><label>其他項目名稱</label><input type="text" id="txOther" placeholder="請手動輸入項目" /></div>
+      <div class="field"><label>備註</label><input type="text" id="txNote" placeholder="例如：診所覆診 / 乾糧*2" /></div>
+      <div class="field" style="max-width:130px"><label>金額 (HK$)</label><input type="number" id="txAmt" step="0.01" placeholder="0.00" /></div>
+      <div class="field" style="min-width:225px">
+        <label>收據相片（可從相片簿選擇）</label>
+        <div class="picker-box">
+          <input type="file" id="txReceipt" accept="image/*,image/heic,image/heif" style="display:none" onchange="onPickReceipt(event)" />
+          <button type="button" class="btn btn-soft" onclick="document.getElementById('txReceipt').click()">🖼 從相片簿選擇</button>
+          <span id="receiptName" style="font-size:12px;color:var(--muted)">未揀相片</span>
+        </div>
+        <div class="preview-wrap" id="previewWrap">
+          <img id="previewImg" class="preview-img" alt="收據預覽" />
+          <button type="button" class="btn btn-sm" onclick="clearReceipt()">移除</button>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="addTx()">＋ 加入支出</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="font-weight:700;margin-bottom:8px;font-size:14px">本月支出明細</div>
+    <div class="table-wrap">
+      <table class="tx-table">
+        <thead><tr><th>日期</th><th>分類</th><th>備註</th><th class="amt-left">金額</th><th>收據</th><th></th></tr></thead>
+        <tbody id="txBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+      <div style="font-weight:700;font-size:15px">每個分類每個月及全年洗費總數 (HK$)</div>
+      <div style="font-size:12px;color:var(--muted)">包含「其他：…」項目會歸入「其他」欄統計</div>
+    </div>
+    <div class="table-wrap">
+      <table class="matrix-table">
+        <thead>
+          <tr>
+            <th>分類</th>
+            <th class="num">1月</th><th class="num">2月</th><th class="num">3月</th><th class="num">4月</th>
+            <th class="num">5月</th><th class="num">6月</th><th class="num">7月</th><th class="num">8月</th>
+            <th class="num">9月</th><th class="num">10月</th><th class="num">11月</th><th class="num">12月</th>
+            <th class="num total-col">全年總數</th>
+          </tr>
+        </thead>
+        <tbody id="matrixBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="imgModal" onclick="this.classList.remove('open')">
+  <img id="modalImg" src="" alt="收據" />
+</div>
+
+<script>
+const KEY = "fulu_2027_app_v2";
+const AVATAR_KEY = "fulu_2027_avatar_v1";
+const INITIAL_BAL_2027 = 1801.62;
+const MONTHS = Array.from({length:12},(_,i)=>"2027-"+String(i+1).padStart(2,"0"));
+const BASE_CATS = ["日用品", "保健品", "糧食/罐罐", "醫療", "美容/護理", "其他"];
+
+let db = JSON.parse(localStorage.getItem(KEY) || "null");
+if(!db){
+  const legacy = JSON.parse(localStorage.getItem("fulu_2027_app_v1") || "null");
+  if(legacy && legacy.months){
+    db = legacy;
+  } else {
+    db = { months: {} };
+    MONTHS.forEach(m => db.months[m] = { income: 1500, refund: 0, expenses: [] });
+  }
+  localStorage.setItem(KEY, JSON.stringify(db));
+}
+
+let pendingReceiptData = null;
+
+const mSel = document.getElementById("monthSel");
+mSel.innerHTML = MONTHS.map(m => `<option value="${m}">${m}</option>`).join("");
+const curMonth = new Date().toISOString().slice(0,7);
+mSel.value = MONTHS.includes(curMonth) ? curMonth : "2027-01";
+
+function persist(){ localStorage.setItem(KEY, JSON.stringify(db)); }
+function fmt(n){ return "HK$" + Number(n||0).toLocaleString("en-HK",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function fmtNum(n){ return Number(n||0).toLocaleString("en-HK",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+
+function renderAvatar(){
+  const box = document.getElementById("avatarBox");
+  const data = localStorage.getItem(AVATAR_KEY);
+  box.innerHTML = data ? `<img src="${data}" alt="Fulu 頭像" />` : "🐾";
+}
+
+function compressFile(file, maxW){
+  return new Promise(resolve => {
+    if(!file) return resolve(null);
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const canvas = document.createElement("canvas");
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL("image/jpeg", 0.78));
+        } catch (_) {
+          resolve(e.target.result);
+        }
+      };
+      img.onerror = () => resolve(e.target.result);
+      img.src = e.target.result;
+    };
+    reader.onerror = () => resolve(null);
+    reader.readAsDataURL(file);
+  });
+}
+
+async function onPickAvatar(ev){
+  const file = ev.target.files && ev.target.files[0];
+  if(!file) return;
+  const data = await compressFile(file, 320);
+  if(data){
+    localStorage.setItem(AVATAR_KEY, data);
+    renderAvatar();
+  }
+  ev.target.value = "";
+}
+
+function clearAvatar(){
+  localStorage.removeItem(AVATAR_KEY);
+  renderAvatar();
+}
+
+function calcMonthSummary(){
+  let prev = INITIAL_BAL_2027;
+  const out = {};
+  MONTHS.forEach(m => {
+    const d = db.months[m] || {income:1500,refund:0,expenses:[]};
+    const inc = Number(d.income||0), ref = Number(d.refund||0);
+    const totalAvail = prev + inc + ref;
+    const expSum = (d.expenses||[]).reduce((s,e)=>s+Number(e.amount||0),0);
+    const endBal = totalAvail - expSum;
+    out[m] = { prev, inc, ref, totalAvail, expSum, endBal };
+    prev = endBal;
+  });
+  return out;
+}
+
+function normalizeCat(cat){
+  if(!cat) return "其他";
+  if(cat === "其他" || cat.startsWith("其他")) return "其他";
+  return BASE_CATS.includes(cat) ? cat : "其他";
+}
+
+function renderMatrix(){
+  const grid = {};
+  BASE_CATS.forEach(c => { grid[c] = Array(12).fill(0); });
+  const monthTotals = Array(12).fill(0);
+
+  MONTHS.forEach((m, idx) => {
+    const exps = (db.months[m] && db.months[m].expenses) || [];
+    exps.forEach(e => {
+      const cat = normalizeCat(e.cat);
+      const amt = Number(e.amount || 0);
+      grid[cat][idx] += amt;
+      monthTotals[idx] += amt;
+    });
+  });
+
+  const rowsHtml = BASE_CATS.map(cat => {
+    const arr = grid[cat];
+    const yearSum = arr.reduce((a,b)=>a+b,0);
+    return `<tr>
+      <td><strong>${cat}</strong></td>
+      ${arr.map(v => `<td class="num">${fmtNum(v)}</td>`).join("")}
+      <td class="num total-col">${fmtNum(yearSum)}</td>
+    </tr>`;
+  }).join("");
+
+  const grandYear = monthTotals.reduce((a,b)=>a+b,0);
+  const totalRow = `<tr class="total-row">
+    <td>每月總支出</td>
+    ${monthTotals.map(v => `<td class="num">${fmtNum(v)}</td>`).join("")}
+    <td class="num total-col">${fmtNum(grandYear)}</td>
+  </tr>`;
+
+  document.getElementById("matrixBody").innerHTML = rowsHtml + totalRow;
+}
+
+function toggleOther(){
+  document.getElementById("otherWrap").style.display =
+    document.getElementById("txCat").value === "其他" ? "flex" : "none";
+}
+
+function saveMonthMeta(){
+  const m = mSel.value;
+  db.months[m].income = parseFloat(document.getElementById("inInc").value) || 0;
+  db.months[m].refund = parseFloat(document.getElementById("inRef").value) || 0;
+  persist(); render();
+}
+
+async function onPickReceipt(ev){
+  const file = ev.target.files && ev.target.files[0];
+  if(!file) return;
+  document.getElementById("receiptName").textContent = file.name || "已揀相片";
+  pendingReceiptData = await compressFile(file, 960);
+  if(pendingReceiptData){
+    document.getElementById("previewImg").src = pendingReceiptData;
+    document.getElementById("previewWrap").classList.add("show");
+  }
+}
+
+function clearReceipt(){
+  pendingReceiptData = null;
+  document.getElementById("txReceipt").value = "";
+  document.getElementById("receiptName").textContent = "未揀相片";
+  document.getElementById("previewImg").src = "";
+  document.getElementById("previewWrap").classList.remove("show");
+}
+
+async function addTx(){
+  const m = mSel.value;
+  const date = document.getElementById("txDate").value || (m+"-01");
+  const amount = parseFloat(document.getElementById("txAmt").value);
+  let cat = document.getElementById("txCat").value;
+  const other = document.getElementById("txOther").value.trim();
+  if(cat === "其他" && other) cat = "其他: " + other;
+  const note = document.getElementById("txNote").value.trim();
+  if(isNaN(amount) || amount <= 0) return alert("請輸入大於 0 的金額");
+
+  db.months[m].expenses.push({ id: Date.now(), date, amount, cat, note, receipt: pendingReceiptData });
+  persist();
+  document.getElementById("txAmt").value = "";
+  document.getElementById("txNote").value = "";
+  document.getElementById("txOther").value = "";
+  clearReceipt();
+  render();
+}
+
+function delTx(id){
+  const m = mSel.value;
+  db.months[m].expenses = db.months[m].expenses.filter(e => e.id !== id);
+  persist(); render();
+}
+
+function showImg(src){
+  document.getElementById("modalImg").src = src;
+  document.getElementById("imgModal").classList.add("open");
+}
+
+function render(){
+  const m = mSel.value;
+  const sums = calcMonthSummary()[m];
+  document.getElementById("kPrev").textContent = fmt(sums.prev);
+  document.getElementById("kTotal").textContent = fmt(sums.totalAvail);
+  document.getElementById("kExp").textContent = fmt(sums.expSum);
+  document.getElementById("kEnd").textContent = fmt(sums.endBal);
+  document.getElementById("inInc").value = db.months[m].income;
+  document.getElementById("inRef").value = db.months[m].refund;
+  document.getElementById("txDate").value = m + "-01";
+
+  const list = (db.months[m].expenses || []).slice().sort((a,b)=>b.date.localeCompare(a.date));
+  document.getElementById("txBody").innerHTML = list.length ? list.map(e => `
+    <tr>
+      <td>${e.date}</td>
+      <td>${e.cat}</td>
+      <td title="${(e.note || "").replace(/"/g,'&quot;')}">${e.note || ""}</td>
+      <td class="amt-left exp">-${fmt(e.amount)}</td>
+      <td>${e.receipt ? `<img class="thumb" src="${e.receipt}" onclick="showImg('${e.receipt}')" />` : "-"}</td>
+      <td><button class="btn btn-sm btn-del" onclick="delTx(${e.id})">刪除</button></td>
+    </tr>`).join("") : `<tr><td colspan="6" style="text-align:center;color:#9ca3af;padding:18px">本月暫無支出記錄</td></tr>`;
+
+  renderMatrix();
+}
+
+function exportCSV(){
+  const rows = [["月份","日期","分類","備註","金額"]];
+  MONTHS.forEach(m => {
+    (db.months[m].expenses||[]).forEach(e => {
+      rows.push([m, e.date, e.cat, '"'+(e.note||"").replace(/"/g,'""')+'"', e.amount]);
+    });
+  });
+  const csv = "\uFEFF" + rows.map(r=>r.join(",")).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  a.download = "Fulu_2027_支出.csv"; a.click();
+}
+
+renderAvatar();
+render();
+</script>
+</body>
+</html>
